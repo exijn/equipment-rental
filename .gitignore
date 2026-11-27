@@ -1,0 +1,13 @@
+/.metadata/
+/.settings/org.eclipse.wst.server.core.prefs
+/.settings/org.eclipse.core.resources.prefs
+/WebContent/WEB-INF/classes/
+/build/
+/bin/
+*.class
+*.log
+*.tmp
+.env
+.env.*
+*.local
+/.tomcat/
