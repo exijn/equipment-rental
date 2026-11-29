@@ -11,3 +11,5 @@
 .env.*
 *.local
 /.tomcat/
+
+/target/
