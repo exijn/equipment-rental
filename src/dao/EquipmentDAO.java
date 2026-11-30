@@ -120,7 +120,7 @@ public class EquipmentDAO {
     }
 
     public void delete(String equipId) throws SQLException {
-        if (equipId == null || !equipId.matches("EQ[0-9]{3}")) {
+        if (equipId == null || !equipId.matches("[A-Z]{2}-[0-9]{3}")) {
             throw new IllegalArgumentException("기자재번호 형식을 확인하세요.");
         }
         String lockSql = "SELECT status FROM EQUIPMENT WHERE equip_id = ? FOR UPDATE";
@@ -191,7 +191,7 @@ public class EquipmentDAO {
     }
 
     private static void validate(EquipmentDTO equipment, boolean updating) {
-        if (equipment.getEquipId() == null || !equipment.getEquipId().matches("EQ[0-9]{3}")) {
+        if (equipment.getEquipId() == null || !equipment.getEquipId().matches("[A-Z]{2}-[0-9]{3}")) {
             throw new IllegalArgumentException("기자재번호 형식을 확인하세요.");
         }
         if (equipment.getEquipName() == null || equipment.getEquipName().trim().isEmpty()) {

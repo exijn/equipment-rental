@@ -1,3 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
 <nav class="site-nav">
     <a href="${pageContext.request.contextPath}/index">홈</a>
     <a href="${pageContext.request.contextPath}/equipList">기자재 목록</a>

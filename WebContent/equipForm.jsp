@@ -19,8 +19,8 @@
         <label>
             기자재번호
             <input type="text" name="equip_id" value="${fn:escapeXml(equipment.equipId)}"
-                   pattern="EQ[0-9]{3}" placeholder="EQ001" required ${isUpdate ? 'readonly' : ''}>
-            <span class="hint">EQ + 숫자 3자리 (예: EQ001). 등록 후 변경할 수 없습니다.</span>
+                   pattern="[A-Z]{2}-[0-9]{3}" placeholder="NB-004" required ${isUpdate ? 'readonly' : ''}>
+            <span class="hint">영문 대문자 2자리-숫자 3자리 (예: NB-004). 등록 후 변경할 수 없습니다.</span>
         </label>
 
         <label>

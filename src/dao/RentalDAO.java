@@ -21,7 +21,7 @@ public class RentalDAO {
                 || dueDateText == null || dueDateText.trim().isEmpty()) {
             throw new IllegalArgumentException("필수 항목을 입력하세요.");
         }
-        if (memberId.length() > 10 || !equipId.matches("EQ[0-9]{3}")) {
+        if (memberId.length() > 10 || !equipId.matches("[A-Z]{2}-[0-9]{3}")) {
             throw new IllegalArgumentException("입력값을 확인하세요.");
         }
         Date dueDate;
@@ -34,7 +34,8 @@ public class RentalDAO {
         String lockSql = "SELECT status FROM EQUIPMENT WHERE equip_id = ? FOR UPDATE";
         String dateSql = "SELECT CASE WHEN ? < TRUNC(SYSDATE) THEN 1 ELSE 0 END FROM DUAL";
         String activeSql = "SELECT COUNT(*) FROM RENTAL WHERE equip_id = ? AND return_date IS NULL";
-        String insertSql = "INSERT INTO RENTAL (member_id, equip_id, rental_date, due_date) VALUES (?, ?, SYSDATE, ?)";
+        String insertSql = "INSERT INTO RENTAL (member_id, equip_id, rental_date, due_date) "
+                + "VALUES (?, ?, SYSDATE, TRUNC(?) + 1 - 1/86400)";
         String updateSql = "UPDATE EQUIPMENT SET status = '대여중' WHERE equip_id = ? AND status = '대여가능'";
         try (Connection connection = DBUtil.getConnection()) {
             connection.setAutoCommit(false);
